@@ -12,6 +12,204 @@ import {
 } from 'lucide-react';
 import { Reveal, TiltCard } from './MotionPrimitives';
 
+const ACCENT_STYLES = {
+  sky: {
+    topLine: 'from-sky-400 via-blue-400 to-cyan-300',
+    badge: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
+    stageLabel: 'text-sky-400',
+    dot: 'bg-sky-400 shadow-[0_0_8px_#38bdf8]',
+    pipelineBorder: 'border-sky-400/20 from-sky-950/35 via-[#070D1D]/80 to-blue-950/25',
+  },
+  violet: {
+    topLine: 'from-violet-400 via-purple-400 to-sky-400',
+    badge: 'border-violet-400/35 bg-violet-500/15 text-violet-200',
+    stageLabel: 'text-violet-300',
+    dot: 'bg-violet-400 shadow-[0_0_8px_#a78bfa]',
+    pipelineBorder: 'border-violet-400/20 from-violet-950/35 via-[#070D1D]/80 to-indigo-950/25',
+  },
+  cyan: {
+    topLine: 'from-cyan-300 via-sky-400 to-violet-400',
+    badge: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
+    stageLabel: 'text-cyan-300',
+    dot: 'bg-cyan-300 shadow-[0_0_8px_#67e8f9]',
+    pipelineBorder: 'border-cyan-400/20 from-cyan-950/35 via-[#070D1D]/80 to-violet-950/25',
+  },
+  indigo: {
+    topLine: 'from-indigo-400 via-sky-400 to-transparent',
+    badge: 'border-indigo-400/35 bg-indigo-500/15 text-indigo-200',
+    stageLabel: 'text-indigo-300',
+    dot: 'bg-indigo-400 shadow-[0_0_8px_#818cf8]',
+    pipelineBorder: 'border-indigo-400/20 from-indigo-950/30 via-[#070D1D]/80 to-slate-950/25',
+  },
+  emerald: {
+    topLine: 'from-emerald-400 via-cyan-400 to-transparent',
+    badge: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
+    stageLabel: 'text-emerald-300',
+    dot: 'bg-emerald-400 shadow-[0_0_8px_#34d399]',
+    pipelineBorder: 'border-emerald-400/20 from-emerald-950/30 via-[#070D1D]/80 to-slate-950/25',
+  },
+};
+
+function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
+  const accent = ACCENT_STYLES[sys.accent] || ACCENT_STYLES.sky;
+
+  return (
+    <TiltCard
+      as="article"
+      className="cosmic-card print-reset-card print-break-inside-avoid flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7"
+    >
+      {/* Top luminous gradient hairline */}
+      <div
+        aria-hidden="true"
+        className={`no-print pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${accent.topLine}`}
+      />
+
+      <div>
+        {/* Header Row */}
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-bold ${accent.badge}`}
+              >
+                {isCoreLayout ? (
+                  <Sparkles className="h-3 w-3" />
+                ) : (
+                  <Layers className="h-3 w-3" />
+                )}
+                {sys.code}
+              </span>
+              <span className="font-mono text-xs text-slate-400">{sys.period}</span>
+            </div>
+
+            <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              {sys.title}
+            </h3>
+            <p className="mt-1 text-xs font-semibold text-sky-300/95 sm:text-sm">
+              {sys.role} <span className="text-slate-500">·</span>{' '}
+              <span className="font-normal text-slate-400">{sys.organization}</span>
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {sys.url && (
+              <a
+                href={sys.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-400/20 hover:text-white"
+              >
+                <span>{sys.urlLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => onToggle(sys.id)}
+              className="no-print inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white"
+              aria-label={isHidden ? meta.toggleDeepDive : meta.hideDeepDive}
+            >
+              {isHidden ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Scope & Problem Statement */}
+        <div className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+          <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300/95">
+            <AlertCircle className="h-3.5 w-3.5" />
+            {meta.problemLabel}
+          </p>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-200/95">{sys.problem}</p>
+        </div>
+
+        {/* 4-Stage Visual Architecture Pipeline (Equal on all 3 Core Commerce Systems) */}
+        {sys.pipeline && (
+          <div
+            className={`mt-5 rounded-2xl border bg-gradient-to-br p-4 sm:p-5 ${accent.pipelineBorder}`}
+          >
+            <p className={`flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest ${accent.stageLabel}`}>
+              <Cpu className="h-3.5 w-3.5" />
+              {meta.pipelineLabel}
+            </p>
+            <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {sys.pipeline.map((node, nodeIdx) => (
+                <div key={node.step} className="relative flex items-center gap-2">
+                  <div className="flex-1 rounded-xl border border-white/10 bg-[#050A18]/90 p-3 transition hover:border-sky-400/50">
+                    <span className={`font-mono text-[10px] font-bold ${accent.stageLabel}`}>
+                      STAGE {node.step}
+                    </span>
+                    <p className="mt-0.5 font-display text-xs font-bold text-white">
+                      {node.title}
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] leading-snug text-slate-400">
+                      {node.detail}
+                    </p>
+                  </div>
+                  {nodeIdx < sys.pipeline.length - 1 && (
+                    <ArrowRight className="hidden h-4 w-4 shrink-0 text-sky-400/60 lg:block" />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Architecture & Outcomes */}
+        <div
+          className={`mt-5 grid gap-5 ${
+            isCoreLayout ? 'lg:grid-cols-12' : 'grid-cols-1'
+          } ${isHidden ? 'hidden print:grid' : 'grid'}`}
+        >
+          <div className={isCoreLayout ? 'lg:col-span-7' : ''}>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-sky-400">
+              {meta.architectureLabel}
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-200/95">
+              {sys.architecture.map((point, i) => (
+                <li key={i} className="flex items-start gap-2.5">
+                  <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`} />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className={`rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.05] p-4 ${
+              isCoreLayout ? 'lg:col-span-5' : ''
+            }`}
+          >
+            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-300">
+              {meta.impactLabel}
+            </p>
+            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-100">
+              {sys.outcomes.map((out, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <span>{out}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Tech Stack */}
+      <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
+        {sys.stack.map((tech) => (
+          <span
+            key={tech}
+            className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-white"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+    </TiltCard>
+  );
+}
+
 export default function ProjectsSection({ systems, meta }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [collapsed, setCollapsed] = useState({});
@@ -20,6 +218,9 @@ export default function ProjectsSection({ systems, meta }) {
     activeFilter === 'all'
       ? systems
       : systems.filter((sys) => sys.categories.includes(activeFilter));
+
+  const coreSystems = filteredSystems.filter((s) => s.tier === 'core');
+  const additionalSystems = filteredSystems.filter((s) => s.tier !== 'core');
 
   const toggleDeepDive = (id) => {
     setCollapsed((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -73,178 +274,63 @@ export default function ProjectsSection({ systems, meta }) {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
-          {filteredSystems.map((sys, idx) => {
-            const isFlagship = !!sys.featured && activeFilter === 'all';
-            const isHidden = !!collapsed[sys.id];
+        {/* TIER 1: Core Commerce Suite — BuddhaZon, FashionUp, OpenGate (100% EQUAL FLAGSHIP STATURE) */}
+        {coreSystems.length > 0 && (
+          <div className="mt-10">
+            <Reveal>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-px flex-1 bg-gradient-to-r from-sky-400/50 to-transparent" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300">
+                  {meta.coreSuiteBadge}
+                </span>
+                <span className="h-px flex-1 bg-gradient-to-l from-violet-400/50 to-transparent" />
+              </div>
+            </Reveal>
 
-            return (
-              <Reveal
-                key={sys.id}
-                delay={idx * 75}
-                className={isFlagship ? 'lg:col-span-2' : ''}
-              >
-                <TiltCard
-                  as="article"
-                  maxTilt={isFlagship ? 1.6 : 3}
-                  className="cosmic-card print-reset-card print-break-inside-avoid flex h-full flex-col justify-between overflow-hidden rounded-3xl p-6 sm:p-7"
-                >
-                  {/* Top cosmic accent bar */}
-                  <div
-                    aria-hidden="true"
-                    className={`no-print pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r ${
-                      isFlagship
-                        ? 'from-sky-400 via-cyan-300 to-violet-500'
-                        : 'from-transparent via-sky-400/50 to-transparent'
-                    }`}
+            <div className="space-y-6">
+              {coreSystems.map((sys, idx) => (
+                <Reveal key={sys.id} delay={idx * 70}>
+                  <SystemCard
+                    sys={sys}
+                    meta={meta}
+                    isCoreLayout
+                    isHidden={!!collapsed[sys.id]}
+                    onToggle={toggleDeepDive}
                   />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
 
-                  <div>
-                    {/* Header Row */}
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-md border border-sky-400/30 bg-sky-500/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-sky-300">
-                            {isFlagship ? (
-                              <Sparkles className="h-3 w-3 text-cyan-300" />
-                            ) : (
-                              <Layers className="h-3 w-3 text-sky-400" />
-                            )}
-                            {sys.code}
-                          </span>
-                          <span className="font-mono text-xs text-slate-400">{sys.period}</span>
-                        </div>
-                        <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                          {sys.title}
-                        </h3>
-                        <p className="mt-1 text-xs font-semibold text-violet-300/90 sm:text-sm">
-                          {sys.role} <span className="text-slate-500">·</span>{' '}
-                          <span className="font-normal text-slate-400">{sys.organization}</span>
-                        </p>
-                      </div>
+        {/* TIER 2: Balanced 2-Column Row — VibeToBox (AI Frontend) & Boarding House (Capstone) */}
+        {additionalSystems.length > 0 && (
+          <div className="mt-12">
+            <Reveal>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-px flex-1 bg-gradient-to-r from-indigo-400/40 to-transparent" />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-300">
+                  {meta.additionalBadge}
+                </span>
+                <span className="h-px flex-1 bg-gradient-to-l from-emerald-400/40 to-transparent" />
+              </div>
+            </Reveal>
 
-                      <div className="flex items-center gap-2">
-                        {sys.url && (
-                          <a
-                            href={sys.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-400/20 hover:text-white"
-                          >
-                            <span>{sys.urlLabel}</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => toggleDeepDive(sys.id)}
-                          className="no-print inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-white/25 hover:text-white"
-                          aria-label={isHidden ? meta.toggleDeepDive : meta.hideDeepDive}
-                        >
-                          {isHidden ? (
-                            <ChevronDown className="h-4 w-4" />
-                          ) : (
-                            <ChevronUp className="h-4 w-4" />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Problem Statement */}
-                    <div className="mt-5 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
-                      <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300/90">
-                        <AlertCircle className="h-3.5 w-3.5" />
-                        {meta.problemLabel}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-300">{sys.problem}</p>
-                    </div>
-
-                    {/* Visual Architecture Pipeline for Flagship System */}
-                    {sys.pipeline && (
-                      <div className="mt-5 rounded-2xl border border-sky-400/20 bg-gradient-to-br from-sky-950/35 via-[#070D1D]/80 to-violet-950/30 p-4 sm:p-5">
-                        <p className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-sky-300">
-                          <Cpu className="h-3.5 w-3.5" />
-                          {meta.pipelineLabel}
-                        </p>
-                        <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                          {sys.pipeline.map((node, nodeIdx) => (
-                            <div key={node.step} className="relative flex items-center gap-2">
-                              <div className="flex-1 rounded-xl border border-white/10 bg-[#050A18]/90 p-3 shadow-inner transition hover:border-sky-400/50">
-                                <span className="font-mono text-[10px] font-bold text-sky-400">
-                                  STAGE {node.step}
-                                </span>
-                                <p className="mt-0.5 font-display text-xs font-bold text-white">
-                                  {node.title}
-                                </p>
-                                <p className="mt-1 font-mono text-[10px] leading-snug text-slate-400">
-                                  {node.detail}
-                                </p>
-                              </div>
-                              {nodeIdx < sys.pipeline.length - 1 && (
-                                <ArrowRight className="hidden h-4 w-4 shrink-0 text-sky-400/70 lg:block" />
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Architecture & Production Outcomes */}
-                    <div
-                      className={`mt-5 grid gap-5 ${
-                        isFlagship ? 'lg:grid-cols-12' : 'grid-cols-1'
-                      } ${isHidden ? 'hidden print:grid' : 'grid'}`}
-                    >
-                      <div className={isFlagship ? 'lg:col-span-7' : ''}>
-                        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-sky-400">
-                          {meta.architectureLabel}
-                        </p>
-                        <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-300">
-                          {sys.architecture.map((point, i) => (
-                            <li key={i} className="flex items-start gap-2.5">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div
-                        className={`rounded-2xl border border-emerald-400/15 bg-emerald-500/[0.04] p-4 ${
-                          isFlagship ? 'lg:col-span-5' : ''
-                        }`}
-                      >
-                        <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-300">
-                          {meta.impactLabel}
-                        </p>
-                        <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-200">
-                          {sys.outcomes.map((out, i) => (
-                            <li key={i} className="flex items-start gap-2">
-                              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                              <span>{out}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stack Footer */}
-                  <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
-                    {sys.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-300 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:text-sky-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </TiltCard>
-              </Reveal>
-            );
-          })}
-        </div>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {additionalSystems.map((sys, idx) => (
+                <Reveal key={sys.id} delay={idx * 80}>
+                  <SystemCard
+                    sys={sys}
+                    meta={meta}
+                    isCoreLayout={false}
+                    isHidden={!!collapsed[sys.id]}
+                    onToggle={toggleDeepDive}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

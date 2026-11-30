@@ -66,7 +66,7 @@ function OrbitalAvatar() {
           <img
             src={currentSrc}
             alt={PROFILE_META.name}
-            className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
+            className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
             onError={() => setSrcIndex((idx) => idx + 1)}
           />
         </div>
