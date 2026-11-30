@@ -3,13 +3,13 @@ import { Check } from 'lucide-react';
 import { CV_CONTENT } from './data/cvData';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
+import ExperienceSection from './components/ExperienceSection';
 import SkillsSection from './components/SkillsSection';
 import EducationContact from './components/EducationContact';
-import { AmbientBackground } from './components/MotionPrimitives';
+import { GalaxyBackground } from './components/MotionPrimitives';
 
-const SECTION_IDS = ['overview', 'experience', 'projects', 'skills', 'education'];
+const SECTION_IDS = ['overview', 'systems', 'experience', 'skills', 'education'];
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -20,33 +20,13 @@ export default function App() {
     }
   });
 
-  const [theme, setTheme] = useState(() => {
-    try {
-      const saved = localStorage.getItem('cv-theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
-
   const [activeSection, setActiveSection] = useState('overview');
   const [scrollProgress, setScrollProgress] = useState(0);
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem('cv-theme', theme);
-    } catch {
-      // ignore storage errors
-    }
-  }, [theme]);
+    document.documentElement.classList.add('dark');
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -59,7 +39,7 @@ export default function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 140;
+      const scrollPosition = window.scrollY + 150;
       let current = 'overview';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
@@ -106,15 +86,13 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-surface-light text-slate-900 transition-colors dark:bg-surface-dark dark:text-slate-100">
-      <AmbientBackground />
+    <div className="relative min-h-screen text-slate-100">
+      <GalaxyBackground />
 
       <div className="relative z-10">
         <Navbar
           lang={lang}
           onToggleLang={() => setLang((prev) => (prev === 'en' ? 'vi' : 'en'))}
-          theme={theme}
-          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
           activeSection={activeSection}
           scrollProgress={scrollProgress}
           labels={content.nav}
@@ -123,8 +101,8 @@ export default function App() {
 
         <main>
           <Hero data={content.hero} onCopy={handleCopy} onPrint={handlePrint} />
+          <ProjectsSection systems={content.systems} meta={content.sections.systems} />
           <ExperienceSection items={content.experience} meta={content.sections.experience} />
-          <ProjectsSection projects={content.featuredProjects} meta={content.sections.projects} />
           <SkillsSection groups={content.skills} meta={content.sections.skills} />
           <EducationContact
             education={content.education}
@@ -136,14 +114,14 @@ export default function App() {
         </main>
       </div>
 
-      {/* Clipboard Toast Notification */}
+      {/* Cosmic Clipboard Toast */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-lg dark:border-slate-700 dark:bg-slate-100 dark:text-slate-900"
+          className="no-print fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-sky-400/35 bg-[#081024]/95 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_0_25px_rgba(56,189,248,0.3)] backdrop-blur-xl"
         >
-          <Check className="h-4 w-4 text-emerald-400 dark:text-emerald-600" />
+          <Check className="h-4 w-4 text-emerald-400" />
           <span>{toast}</span>
         </div>
       )}
