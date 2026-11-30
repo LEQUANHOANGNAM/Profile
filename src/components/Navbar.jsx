@@ -45,7 +45,7 @@ export default function Navbar({
               {PROFILE_META.name}
             </p>
             <p className="mt-1 text-xs font-medium text-slate-400">
-              Full-Stack · Laravel &amp; React
+              Full-Stack Developer
             </p>
           </div>
         </a>
@@ -60,11 +60,10 @@ export default function Navbar({
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-gradient-to-r from-sky-400/20 to-violet-400/20 text-white shadow-[0_0_16px_rgba(56,189,248,0.2)] ring-1 ring-sky-400/40'
-                    : 'text-slate-300/80 hover:bg-white/[0.05] hover:text-white'
-                }`}
+                className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${isActive
+                  ? 'bg-gradient-to-r from-sky-400/20 to-violet-400/20 text-white shadow-[0_0_16px_rgba(56,189,248,0.2)] ring-1 ring-sky-400/40'
+                  : 'text-slate-300/80 hover:bg-white/[0.05] hover:text-white'
+                  }`}
               >
                 {item.label}
               </a>
@@ -112,11 +111,10 @@ export default function Navbar({
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-xl px-3.5 py-2.5 text-sm font-medium ${
-                  activeSection === item.id
-                    ? 'bg-sky-400/15 text-sky-300 ring-1 ring-sky-400/30'
-                    : 'text-slate-300 hover:bg-white/[0.05]'
-                }`}
+                className={`rounded-xl px-3.5 py-2.5 text-sm font-medium ${activeSection === item.id
+                  ? 'bg-sky-400/15 text-sky-300 ring-1 ring-sky-400/30'
+                  : 'text-slate-300 hover:bg-white/[0.05]'
+                  }`}
               >
                 {item.label}
               </a>

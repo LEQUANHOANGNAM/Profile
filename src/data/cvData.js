@@ -25,12 +25,12 @@ export const CV_CONTENT = {
     hero: {
       availability: 'Open to Full-Stack & Backend Engineering Roles · HCMC / Remote',
       eyebrow: 'FULL-STACK SOFTWARE ENGINEER',
-      role: 'Full-Stack Developer · Laravel & ReactJS',
+      role: 'Full-Stack Developer ·',
       headlineLead: 'Architecting resilient',
       headlineAccent: 'e-commerce platforms, async API pipelines & AI-driven web apps.',
       location: 'Long Binh Ward, Ho Chi Minh City, Vietnam',
       summary:
-        'Full-Stack Developer (Laravel, ReactJS) with 1+ year of production experience building, shipping, and maintaining real-world e-commerce platforms. Delivered core backend architecture and full-stack modules across three commercial products (BuddhaZon, FashionUp, OpenGate): secure authentication, order splitting, PayOS/VNPay payments, GHTK shipping, Google Gemini AI chatbots, WebSocket real-time chat, and a fault-tolerant TikTok Shop Open API (v202309) sync pipeline — alongside responsive ReactJS interfaces for VibeToBox.',
+        'Full-Stack Developer with 1+ year of production experience building, shipping, and maintaining real-world e-commerce platforms. Delivered core backend architecture and full-stack modules across three commercial products (BuddhaZon, FashionUp, OpenGate): secure authentication, order splitting, PayOS/VNPay payments, GHTK shipping, Google Gemini AI chatbots, WebSocket real-time chat, and a fault-tolerant TikTok Shop Open API (v202309) sync pipeline — alongside responsive ReactJS interfaces for VibeToBox.',
       ctaContact: 'Start a Conversation',
       ctaEmail: 'Copy Email',
       ctaPrint: 'Export PDF',
