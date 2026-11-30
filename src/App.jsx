@@ -7,6 +7,7 @@ import ExperienceSection from './components/ExperienceSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
 import EducationContact from './components/EducationContact';
+import { AmbientBackground } from './components/MotionPrimitives';
 
 const SECTION_IDS = ['overview', 'experience', 'projects', 'skills', 'education'];
 
@@ -30,6 +31,7 @@ export default function App() {
   });
 
   const [activeSection, setActiveSection] = useState('overview');
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -66,6 +68,10 @@ export default function App() {
         }
       }
       setActiveSection(current);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      setScrollProgress(pct);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -100,30 +106,35 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-light text-slate-900 transition-colors dark:bg-surface-dark dark:text-slate-100">
-      <Navbar
-        lang={lang}
-        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'vi' : 'en'))}
-        theme={theme}
-        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        activeSection={activeSection}
-        labels={content.nav}
-        onPrint={handlePrint}
-      />
+    <div className="relative min-h-screen bg-surface-light text-slate-900 transition-colors dark:bg-surface-dark dark:text-slate-100">
+      <AmbientBackground />
 
-      <main>
-        <Hero data={content.hero} onCopy={handleCopy} onPrint={handlePrint} />
-        <ExperienceSection items={content.experience} meta={content.sections.experience} />
-        <ProjectsSection projects={content.featuredProjects} meta={content.sections.projects} />
-        <SkillsSection groups={content.skills} meta={content.sections.skills} />
-        <EducationContact
-          education={content.education}
-          eduMeta={content.sections.education}
-          contactMeta={content.sections.contact}
-          onCopy={handleCopy}
+      <div className="relative z-10">
+        <Navbar
+          lang={lang}
+          onToggleLang={() => setLang((prev) => (prev === 'en' ? 'vi' : 'en'))}
+          theme={theme}
+          onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+          activeSection={activeSection}
+          scrollProgress={scrollProgress}
+          labels={content.nav}
           onPrint={handlePrint}
         />
-      </main>
+
+        <main>
+          <Hero data={content.hero} onCopy={handleCopy} onPrint={handlePrint} />
+          <ExperienceSection items={content.experience} meta={content.sections.experience} />
+          <ProjectsSection projects={content.featuredProjects} meta={content.sections.projects} />
+          <SkillsSection groups={content.skills} meta={content.sections.skills} />
+          <EducationContact
+            education={content.education}
+            eduMeta={content.sections.education}
+            contactMeta={content.sections.contact}
+            onCopy={handleCopy}
+            onPrint={handlePrint}
+          />
+        </main>
+      </div>
 
       {/* Clipboard Toast Notification */}
       {toast && (
