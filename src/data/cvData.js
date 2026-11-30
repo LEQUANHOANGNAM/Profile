@@ -9,8 +9,9 @@ export const PROFILE_META = {
   githubHandle: 'github.com/LEQUANHOANGNAM',
   gitlabUrl: 'https://gitlab.com/hoangnam160304',
   gitlabHandle: 'gitlab.com/hoangnam160304',
-  // Uses local public/avatar.jpg if you add one, otherwise automatically falls back to GitHub avatar & initials
-  avatarSources: ['./avatar.jpg', 'https://github.com/LEQUANHOANGNAM.png'],
+  // Automatically uses your GitHub avatar (falls back cleanly to "LN" initials if offline).
+  // To use a local portrait photo instead, save it to public/avatar.jpg and put './avatar.jpg' first.
+  avatarSources: ['https://github.com/LEQUANHOANGNAM.png'],
 };
 
 export const CV_CONTENT = {

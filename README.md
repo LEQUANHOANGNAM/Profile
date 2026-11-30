@@ -17,11 +17,8 @@ npm run dev
 ```
 
 ## Custom Profile Photo (Optional)
-By default, the avatar checks `public/avatar.jpg` first, then automatically falls back to your GitHub avatar (`https://github.com/LEQUANHOANGNAM.png`) and initials (`LN`).
-To use your exact CV portrait photo, simply save it as:
-```text
-public/avatar.jpg
-```
+By default, the avatar uses your GitHub avatar (`https://github.com/LEQUANHOANGNAM.png`) and falls back cleanly to your initials (`LN`).
+To use your exact CV portrait photo, save it to `public/avatar.jpg` and add `'./avatar.jpg'` as the first entry of `avatarSources` in `src/data/cvData.js`.
 
 ## Deploy Free to GitHub Pages
 1. Create a public repository on GitHub:
