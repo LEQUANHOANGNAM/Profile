@@ -1,7 +1,6 @@
 export const PROFILE_META = {
   name: 'Le Quan Hoang Nam',
   shortName: 'Hoang Nam',
-  initials: 'LN',
   email: 'lenam.160304@gmail.com',
   phone: '0941358133',
   phoneHref: 'tel:+84941358133',
@@ -25,7 +24,7 @@ export const CV_CONTENT = {
     },
     hero: {
       availability: 'Open to Full-Stack & Backend Engineering Roles · HCMC / Remote',
-      eyebrow: 'SYSTEMS-MINDED FULL-STACK ENGINEER',
+      eyebrow: 'FULL-STACK SOFTWARE ENGINEER',
       role: 'Full-Stack Developer · Laravel & ReactJS',
       headlineLead: 'Architecting resilient',
       headlineAccent: 'e-commerce platforms, async API pipelines & AI-driven web apps.',
@@ -35,8 +34,8 @@ export const CV_CONTENT = {
       ctaContact: 'Start a Conversation',
       ctaEmail: 'Copy Email',
       ctaPrint: 'Export PDF',
-      telemetryTitle: 'ENGINEERING TELEMETRY',
-      telemetryStatus: 'PRODUCTION-PROVEN',
+      telemetryTitle: 'TECHNICAL OVERVIEW',
+      telemetryStatus: 'PRODUCTION',
       telemetryRows: [
         { label: 'Core Runtime', value: 'Laravel · ReactJS · Node.js · C# .NET' },
         { label: 'Commerce Suite', value: 'BuddhaZon · FashionUp · OpenGate (3 Platforms)' },
@@ -74,12 +73,12 @@ export const CV_CONTENT = {
     },
     sections: {
       systems: {
-        eyebrow: '01 // PRODUCTION SYSTEMS & ARCHITECTURE',
+        eyebrow: '01 · PRODUCTION SYSTEMS',
         title: 'Flagship Platforms & Case Studies',
         subtitle:
-          'Three equal-weight commercial e-commerce systems built in architectural progression (BuddhaZon → FashionUp → OpenGate), followed by AI frontend and full-stack capstone engineering.',
-        coreSuiteBadge: 'CORE COMMERCE SUITE · TIEN PHONG CDS (3 EQUAL PLATFORMS)',
-        additionalBadge: 'AI PRODUCT & FULL-STACK CAPSTONE',
+          'Commercial e-commerce systems built in architectural progression (BuddhaZon → FashionUp → OpenGate), alongside remote AI frontend delivery and a full-stack graduation capstone.',
+        coreSuiteBadge: 'PRODUCTION COMMERCE SUITE · TIEN PHONG CDS',
+        additionalBadge: 'REMOTE AI PRODUCT & CAPSTONE',
         filters: [
           { id: 'all', label: 'All Systems (5)' },
           { id: 'core-suite', label: 'Core Commerce (3)' },
@@ -95,7 +94,7 @@ export const CV_CONTENT = {
         hideDeepDive: 'Collapse',
       },
       experience: {
-        eyebrow: '02 // CAREER TRAJECTORY & OWNERSHIP',
+        eyebrow: '02 · EXPERIENCE',
         title: 'Professional Experience',
         subtitle:
           'Chronological engineering ownership across multi-product e-commerce backends, remote ReactJS delivery, and enterprise C# / .NET development.',
@@ -104,20 +103,20 @@ export const CV_CONTENT = {
         practicesLabel: 'Delivery & Engineering Rigor',
       },
       skills: {
-        eyebrow: '03 // TECHNICAL CAPABILITIES',
+        eyebrow: '03 · TECHNICAL SKILLS',
         title: 'Engineering Stack & Ecosystem',
         subtitle:
           'Production-verified technologies, commerce & AI integrations, databases, and DevOps practices.',
       },
       education: {
-        eyebrow: '04 // CREDENTIALS & COMMUNICATION',
+        eyebrow: '04 · EDUCATION & LANGUAGES',
         title: 'Education & Languages',
         subtitle: 'Formal computer science degree paired with technical communication readiness.',
         gpaLabel: 'Cumulative GPA',
         languagesTitle: 'Working Languages',
       },
       contact: {
-        eyebrow: '05 // INITIATE CONTACT',
+        eyebrow: '05 · CONTACT',
         title: 'Looking for an engineer who ships reliable production systems?',
         subtitle:
           'Seeking a Junior Full-Stack or Backend Developer role in Ho Chi Minh City or Remote — ready to deliver immediate impact across Laravel, ReactJS, third-party APIs, and production operations.',
@@ -130,11 +129,13 @@ export const CV_CONTENT = {
       {
         id: 'sys-buddhazon',
         tier: 'core',
-        code: 'CORE-01 // LIVE FOUNDATION',
+        icon: 'commerce',
+        statusTone: 'live',
+        code: 'E-Commerce Platform',
         accent: 'sky',
         title: 'BuddhaZon — Global E-Commerce Platform, Payments & Real-Time AI',
         organization: 'Tien Phong CDS · Global Buddhist & Feng Shui E-Commerce',
-        period: 'Live Production Platform',
+        period: 'Live Production',
         role: 'Core Backend Engineer (Laravel)',
         categories: ['core-suite', 'distributed'],
         url: 'https://buddhazon.newweb.vn/vi',
@@ -162,7 +163,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-fashionup',
         tier: 'core',
-        code: 'CORE-02 // FULL-STACK OWNERSHIP',
+        icon: 'storefront',
+        statusTone: 'active',
+        code: 'Fashion E-Commerce',
         accent: 'violet',
         title: 'FashionUp — Core Laravel Architecture & End-to-End Fashion Storefront',
         organization: 'Tien Phong CDS · Fashion E-Commerce Platform',
@@ -194,7 +197,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-opengate',
         tier: 'core',
-        code: 'CORE-03 // MARKETPLACE & TIKTOK API',
+        icon: 'marketplace',
+        statusTone: 'live',
+        code: 'Marketplace & TikTok Shop API',
         accent: 'cyan',
         title: 'OpenGate — Multi-Brand Marketplace & TikTok Shop Async Sync Engine',
         organization: 'Tien Phong CDS · Multi-Brand Vietnamese Fashion Marketplace',
@@ -226,7 +231,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-vibetobox',
         tier: 'additional',
-        code: 'SYS-04 // REMOTE AI PRODUCT',
+        icon: 'design',
+        statusTone: 'date',
+        code: 'AI Design Platform · Remote',
         accent: 'indigo',
         title: 'VibeToBox — AI-Powered Custom Apparel Design Platform',
         organization: 'Nang Phan Rang Artificial Intelligence · Remote Team',
@@ -250,7 +257,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-boarding',
         tier: 'additional',
-        code: 'SYS-05 // GRADUATION CAPSTONE',
+        icon: 'capstone',
+        statusTone: 'date',
+        code: 'Graduation Capstone',
         accent: 'emerald',
         title: 'Boarding House Management System with AI Chatbot',
         organization: 'University of Transport HCMC · Graduation Project',
@@ -425,18 +434,18 @@ export const CV_CONTENT = {
     },
     hero: {
       availability: 'Sẵn sàng cho vị trí Full-Stack / Backend · TP.HCM / Remote',
-      eyebrow: 'KỸ SƯ FULL-STACK TƯ DUY HỆ THỐNG',
+      eyebrow: 'KỸ SƯ PHẦN MỀM FULL-STACK',
       role: 'Full-Stack Developer · Laravel & ReactJS',
       headlineLead: 'Thiết kế & vận hành',
       headlineAccent: 'nền tảng TMĐT thực chiến, pipeline API bất đồng bộ & ứng dụng AI.',
       location: 'Phường Long Bình, TP. Hồ Chí Minh',
       summary:
-        'Lập trình viên Full-Stack (Laravel, ReactJS) với hơn 1 năm kinh nghiệm xây dựng, triển khai và vận hành các nền tảng thương mại điện tử thực tế. Trực tiếp phát triển kiến trúc backend cốt lõi và các module full-stack trên 3 sản phẩm thương mại ngang tầm (BuddhaZon, FashionUp, OpenGate): xác thực, tách đơn hàng, thanh toán PayOS/VNPay, vận chuyển GHTK, chatbot AI Google Gemini, chat thời gian thực WebSockets và pipeline đồng bộ TikTok Shop Open API (v202309) — cùng giao diện ReactJS cho VibeToBox.',
+        'Lập trình viên Full-Stack (Laravel, ReactJS) với hơn 1 năm kinh nghiệm xây dựng, triển khai và vận hành các nền tảng thương mại điện tử thực tế. Trực tiếp phát triển kiến trúc backend cốt lõi và các module full-stack trên 3 sản phẩm thương mại (BuddhaZon, FashionUp, OpenGate): xác thực, tách đơn hàng, thanh toán PayOS/VNPay, vận chuyển GHTK, chatbot AI Google Gemini, chat thời gian thực WebSockets và pipeline đồng bộ TikTok Shop Open API (v202309) — cùng giao diện ReactJS cho VibeToBox.',
       ctaContact: 'Trao đổi công việc',
       ctaEmail: 'Copy Email',
       ctaPrint: 'Xuất PDF',
-      telemetryTitle: 'HỒ SƠ KỸ THUẬT TRỰC QUAN',
-      telemetryStatus: 'PRODUCTION-PROVEN',
+      telemetryTitle: 'TỔNG QUAN KỸ THUẬT',
+      telemetryStatus: 'PRODUCTION',
       telemetryRows: [
         { label: 'Nền tảng lõi', value: 'Laravel · ReactJS · Node.js · C# .NET' },
         { label: 'Bộ 3 Hệ thống TMĐT', value: 'BuddhaZon · FashionUp · OpenGate (3 Sản phẩm)' },
@@ -474,12 +483,12 @@ export const CV_CONTENT = {
     },
     sections: {
       systems: {
-        eyebrow: '01 // HỆ THỐNG PRODUCTION & KIẾN TRÚC',
+        eyebrow: '01 · HỆ THỐNG PRODUCTION',
         title: 'Các Nền tảng Tiêu biểu & Case Study',
         subtitle:
-          'Bộ 3 hệ thống TMĐT có trọng lượng tương đương theo đúng tiến trình phát triển kiến trúc (BuddhaZon → FashionUp → OpenGate), tiếp nối bởi sản phẩm Frontend AI và đồ án tốt nghiệp Full-Stack.',
-        coreSuiteBadge: 'BỘ 3 HỆ THỐNG TMĐT CỐT LÕI · TIEN PHONG CDS (NGANG TẦM)',
-        additionalBadge: 'SẢN PHẨM AI REMOTE & ĐỒ ÁN FULL-STACK',
+          'Các nền tảng TMĐT thương mại phát triển nối tiếp về kiến trúc (BuddhaZon → FashionUp → OpenGate), tiếp nối bởi sản phẩm Frontend AI remote và đồ án tốt nghiệp Full-Stack.',
+        coreSuiteBadge: 'HỆ SINH THÁI TMĐT CỐT LÕI · TIEN PHONG CDS',
+        additionalBadge: 'SẢN PHẨM AI REMOTE & ĐỒ ÁN TỐT NGHIỆP',
         filters: [
           { id: 'all', label: 'Tất cả (5)' },
           { id: 'core-suite', label: 'Bộ 3 TMĐT Cốt lõi (3)' },
@@ -495,7 +504,7 @@ export const CV_CONTENT = {
         hideDeepDive: 'Thu gọn',
       },
       experience: {
-        eyebrow: '02 // LỘ TRÌNH & PHẠM VI LÀM CHỦ',
+        eyebrow: '02 · KINH NGHIỆM LÀM VIỆC',
         title: 'Kinh nghiệm Chuyên môn',
         subtitle:
           'Tiến trình đảm nhận trách nhiệm từ hệ sinh thái TMĐT đa sản phẩm, phát triển ReactJS remote độc lập đến backend doanh nghiệp C# / .NET.',
@@ -504,20 +513,20 @@ export const CV_CONTENT = {
         practicesLabel: 'Kỷ luật Kỹ thuật & Triển khai',
       },
       skills: {
-        eyebrow: '03 // NĂNG LỰC CÔNG NGHỆ',
+        eyebrow: '03 · NĂNG LỰC KỸ THUẬT',
         title: 'Hệ sinh thái Kỹ thuật & Tích hợp',
         subtitle:
           'Công nghệ, giao thức thanh toán/vận chuyển/AI, cơ sở dữ liệu và quy trình DevOps đã kiểm chứng trên production.',
       },
       education: {
-        eyebrow: '04 // HỌC VẤN & NGOẠI NGỮ',
+        eyebrow: '04 · HỌC VẤN & NGOẠI NGỮ',
         title: 'Học vấn & Ngôn ngữ',
         subtitle: 'Nền tảng Công nghệ Thông tin chính quy kết hợp khả năng đọc tài liệu kỹ thuật quốc tế.',
         gpaLabel: 'Điểm trung bình (GPA)',
         languagesTitle: 'Ngôn ngữ làm việc',
       },
       contact: {
-        eyebrow: '05 // KẾT NỐI HỢP TÁC',
+        eyebrow: '05 · LIÊN HỆ',
         title: 'Cần một kỹ sư vào việc nhanh và bàn giao hệ thống chuẩn production?',
         subtitle:
           'Đang tìm kiếm vị trí Junior Full-Stack hoặc Backend Developer tại TP.HCM hoặc Remote — sẵn sàng đóng góp ngay với Laravel, ReactJS, tích hợp API phức tạp và xử lý sự cố production.',
@@ -530,11 +539,13 @@ export const CV_CONTENT = {
       {
         id: 'sys-buddhazon',
         tier: 'core',
-        code: 'CORE-01 // NỀN TẢNG LIVE',
+        icon: 'commerce',
+        statusTone: 'live',
+        code: 'Nền tảng TMĐT',
         accent: 'sky',
         title: 'BuddhaZon — Nền tảng TMĐT Toàn cầu, Thanh toán & AI Realtime',
         organization: 'Tien Phong CDS · TMĐT Vật phẩm Phật giáo & Phong thủy Toàn cầu',
-        period: 'Đang vận hành Production',
+        period: 'Đang vận hành',
         role: 'Kỹ sư Backend Cốt lõi (Laravel)',
         categories: ['core-suite', 'distributed'],
         url: 'https://buddhazon.newweb.vn/vi',
@@ -562,7 +573,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-fashionup',
         tier: 'core',
-        code: 'CORE-02 // LÀM CHỦ FULL-STACK',
+        icon: 'storefront',
+        statusTone: 'active',
+        code: 'TMĐT Thời trang',
         accent: 'violet',
         title: 'FashionUp — Kiến trúc Backend Cốt lõi & Giao diện TMĐT Thời trang',
         organization: 'Tien Phong CDS · Nền tảng TMĐT Thời trang',
@@ -594,7 +607,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-opengate',
         tier: 'core',
-        code: 'CORE-03 // SÀN ĐA THƯƠNG HIỆU & TIKTOK API',
+        icon: 'marketplace',
+        statusTone: 'live',
+        code: 'Sàn Đa thương hiệu & TikTok API',
         accent: 'cyan',
         title: 'OpenGate — Sàn Thời trang Đa thương hiệu & Engine Đồng bộ TikTok Shop',
         organization: 'Tien Phong CDS · Sàn Thời trang Đa thương hiệu Việt Nam',
@@ -626,7 +641,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-vibetobox',
         tier: 'additional',
-        code: 'SYS-04 // SẢN PHẨM AI REMOTE',
+        icon: 'design',
+        statusTone: 'date',
+        code: 'Nền tảng Thiết kế AI · Remote',
         accent: 'indigo',
         title: 'VibeToBox — Nền tảng Thiết kế Thời trang Tích hợp AI',
         organization: 'Nang Phan Rang Artificial Intelligence · Đội ngũ Remote',
@@ -650,7 +667,9 @@ export const CV_CONTENT = {
       {
         id: 'sys-boarding',
         tier: 'additional',
-        code: 'SYS-05 // ĐỒ ÁN TỐT NGHIỆP',
+        icon: 'capstone',
+        statusTone: 'date',
+        code: 'Đồ án Tốt nghiệp',
         accent: 'emerald',
         title: 'Hệ thống Quản lý Nhà trọ tích hợp AI Chatbot',
         organization: 'ĐH Giao thông Vận tải TP.HCM · Đồ án Tốt nghiệp',

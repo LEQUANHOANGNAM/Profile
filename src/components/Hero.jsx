@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { PROFILE_META } from '../data/cvData';
 import { Reveal, TiltCard } from './MotionPrimitives';
+import BrandMark from './BrandMark';
 
 const ORBIT_STACK = [
   { label: 'Laravel', delay: '0s' },
@@ -58,8 +59,8 @@ function OrbitalAvatar() {
 
       {/* Avatar Frame */}
       {!currentSrc ? (
-        <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-sky-400/50 bg-gradient-to-br from-slate-900 via-blue-950 to-violet-950 font-display text-3xl font-extrabold text-white shadow-2xl sm:h-32 sm:w-32">
-          {PROFILE_META.initials}
+        <div className="relative flex h-28 w-28 items-center justify-center rounded-full border-2 border-sky-400/50 bg-[#060B18] shadow-2xl sm:h-32 sm:w-32">
+          <BrandMark className="h-16 w-16" withFrame={false} />
         </div>
       ) : (
         <div className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-sky-300/60 bg-slate-900 shadow-[0_0_35px_rgba(56,189,248,0.28)] ring-4 ring-[#030712]/80 sm:h-32 sm:w-32">
@@ -107,33 +108,33 @@ export default function Hero({ data, onCopy, onPrint }) {
                   </span>
                 </div>
 
-                <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-400">
+                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-sky-400">
                   {data.eyebrow}
                 </p>
 
-                <h1 className="mt-2 bg-gradient-to-r from-white via-sky-200 to-violet-300 bg-clip-text font-display text-3xl font-extrabold tracking-tight text-transparent animate-gradient-text sm:text-5xl">
+                <h1 className="mt-2 bg-gradient-to-r from-white via-sky-200 to-violet-300 bg-clip-text font-display text-3xl font-bold leading-[1.16] tracking-[-0.015em] text-transparent animate-gradient-text sm:text-5xl">
                   {PROFILE_META.name}
                 </h1>
 
-                <p className="mt-3 font-display text-lg font-semibold leading-snug text-slate-200 sm:text-xl">
+                <p className="mt-3.5 font-display text-lg font-semibold leading-relaxed text-slate-200 sm:text-xl">
                   <span className="text-slate-400">{data.headlineLead} </span>
                   <span className="bg-gradient-to-r from-sky-300 via-cyan-200 to-violet-300 bg-clip-text text-transparent">
                     {data.headlineAccent}
                   </span>
                 </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-slate-300/90 sm:text-[15px]">
+                <p className="mt-4 text-[15px] leading-[1.72] text-slate-300">
                   {data.summary}
                 </p>
 
-                {/* Senior Engineering Pillars */}
-                <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {/* Core Engineering Pillars */}
+                <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {data.pillars.map((pillar) => (
                     <div
                       key={pillar}
-                      className="flex items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-2 text-xs font-medium text-slate-200"
+                      className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5 text-[13px] font-medium leading-snug text-slate-200"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-sky-400" />
                       <span>{pillar}</span>
                     </div>
                   ))}
@@ -175,7 +176,7 @@ export default function Hero({ data, onCopy, onPrint }) {
                 </div>
 
                 {/* Compact Direct Metadata */}
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-slate-400">
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] tabular-nums text-slate-300/90">
                   <button
                     type="button"
                     onClick={() => handleCopy(PROFILE_META.email, 'email')}
@@ -215,13 +216,13 @@ export default function Hero({ data, onCopy, onPrint }) {
               {/* Orbital Portrait */}
               <div className="relative pt-2 text-center">
                 <OrbitalAvatar />
-                <p className="mt-5 font-display text-base font-bold text-white">{data.role}</p>
+                <p className="mt-5 font-display text-base font-semibold text-white">{data.role}</p>
                 <div className="mt-3 flex items-center justify-center gap-2.5">
                   <a
                     href={PROFILE_META.githubUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-sky-300"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-sky-300"
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>GitHub</span>
@@ -231,7 +232,7 @@ export default function Hero({ data, onCopy, onPrint }) {
                     href={PROFILE_META.gitlabUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-violet-300"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-violet-400/50 hover:text-violet-300"
                   >
                     <GitBranch className="h-3.5 w-3.5" />
                     <span>GitLab</span>
@@ -240,25 +241,25 @@ export default function Hero({ data, onCopy, onPrint }) {
                 </div>
               </div>
 
-              {/* Engineering Telemetry Console */}
+              {/* Technical Overview Console */}
               <div className="mt-6 rounded-2xl border border-white/[0.08] bg-[#040814]/90 p-4">
                 <div className="flex items-center justify-between border-b border-white/[0.07] pb-2.5">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-sky-300">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-sky-300">
                     <Terminal className="h-3.5 w-3.5" />
                     {data.telemetryTitle}
                   </span>
-                  <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-300 ring-1 ring-emerald-400/25">
+                  <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-emerald-300 ring-1 ring-emerald-400/25">
                     {data.telemetryStatus}
                   </span>
                 </div>
 
-                <dl className="mt-3 space-y-2.5 text-xs">
+                <dl className="mt-3 space-y-3 text-[13px]">
                   {data.telemetryRows.map((row) => (
                     <div key={row.label} className="flex flex-col gap-0.5">
-                      <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                      <dt className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         {row.label}
                       </dt>
-                      <dd className="font-medium text-slate-200">{row.value}</dd>
+                      <dd className="font-medium leading-snug text-slate-200">{row.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -267,7 +268,7 @@ export default function Hero({ data, onCopy, onPrint }) {
           </Reveal>
         </div>
 
-        {/* 4 Cosmic Metric Cards */}
+        {/* 4 Metric Cards */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {data.metrics.map((metric, idx) => (
             <Reveal key={metric.label} delay={idx * 75}>
@@ -275,13 +276,13 @@ export default function Hero({ data, onCopy, onPrint }) {
                 maxTilt={5}
                 className="cosmic-card print-reset-card h-full rounded-2xl p-4 sm:p-5"
               >
-                <div className="bg-gradient-to-r from-white via-sky-300 to-violet-300 bg-clip-text font-display text-2xl font-extrabold tracking-tight text-transparent sm:text-3xl">
+                <div className="bg-gradient-to-r from-white via-sky-300 to-violet-300 bg-clip-text font-display text-2xl font-bold tracking-[-0.01em] tabular-nums text-transparent sm:text-3xl">
                   {metric.value}
                 </div>
-                <div className="mt-1 text-xs font-bold text-slate-100 sm:text-sm">
+                <div className="mt-1.5 text-[13px] font-semibold text-slate-100 sm:text-sm">
                   {metric.label}
                 </div>
-                <div className="mt-1 text-[11px] leading-snug text-slate-400">
+                <div className="mt-1 text-xs leading-relaxed text-slate-400">
                   {metric.detail}
                 </div>
               </TiltCard>
@@ -296,7 +297,7 @@ export default function Hero({ data, onCopy, onPrint }) {
               <span
                 key={chip.label}
                 style={{ animationDelay: chip.delay }}
-                className="animate-float-medium inline-flex items-center gap-1.5 rounded-full border border-sky-400/20 bg-[#0B1224]/80 px-3.5 py-1.5 font-mono text-[11px] font-medium text-sky-200/90 shadow-[0_0_20px_rgba(56,189,248,0.08)] backdrop-blur-md transition hover:scale-105 hover:border-sky-400/60 hover:text-white"
+                className="animate-float-medium inline-flex items-center gap-1.5 rounded-full border border-sky-400/20 bg-[#0B1224]/80 px-3.5 py-1.5 text-xs font-medium text-sky-200/90 shadow-[0_0_20px_rgba(56,189,248,0.08)] backdrop-blur-md transition hover:scale-105 hover:border-sky-400/60 hover:text-white"
               >
                 <Cpu className="h-3 w-3 text-violet-400" />
                 {chip.label}

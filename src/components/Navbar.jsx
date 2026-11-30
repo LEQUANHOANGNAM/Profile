@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Printer, Menu, X, Globe, Sparkles } from 'lucide-react';
+import { Printer, Menu, X, Globe } from 'lucide-react';
 import { PROFILE_META } from '../data/cvData';
+import BrandMark from './BrandMark';
 
 export default function Navbar({
   lang,
@@ -36,16 +37,15 @@ export default function Navbar({
           className="group flex items-center gap-3 focus:outline-none"
           aria-label={PROFILE_META.name}
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-violet-600 font-display text-xs font-extrabold tracking-tight text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.4)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-            {PROFILE_META.initials}
+          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl shadow-[0_0_20px_rgba(56,189,248,0.22)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:shadow-[0_0_26px_rgba(99,102,241,0.4)]">
+            <BrandMark className="h-9 w-9" />
           </span>
           <div className="hidden sm:block">
-            <p className="font-display text-sm font-bold leading-none text-white">
+            <p className="font-display text-sm font-semibold leading-none text-white">
               {PROFILE_META.name}
             </p>
-            <p className="mt-1 flex items-center gap-1 font-mono text-[11px] text-sky-300/80">
-              <Sparkles className="h-2.5 w-2.5" />
-              <span>engineer.portfolio</span>
+            <p className="mt-1 text-xs font-medium text-slate-400">
+              Full-Stack · Laravel &amp; React
             </p>
           </div>
         </a>
@@ -60,10 +60,10 @@ export default function Navbar({
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 ${
+                className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                   isActive
                     ? 'bg-gradient-to-r from-sky-400/20 to-violet-400/20 text-white shadow-[0_0_16px_rgba(56,189,248,0.2)] ring-1 ring-sky-400/40'
-                    : 'text-slate-400 hover:bg-white/[0.05] hover:text-slate-100'
+                    : 'text-slate-300/80 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -76,7 +76,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={onToggleLang}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/[0.08]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/40 hover:bg-white/[0.08]"
             title="Switch language (EN / VI)"
             aria-label="Switch language"
           >

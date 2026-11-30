@@ -3,14 +3,26 @@ import {
   ExternalLink,
   Layers,
   CheckCircle2,
-  Sparkles,
   AlertCircle,
   Cpu,
   ArrowRight,
   ChevronDown,
   ChevronUp,
+  ShoppingBag,
+  Store,
+  Blocks,
+  GraduationCap,
+  Calendar,
 } from 'lucide-react';
 import { Reveal, TiltCard } from './MotionPrimitives';
+
+const SYSTEM_ICONS = {
+  commerce: ShoppingBag,
+  storefront: Store,
+  marketplace: Blocks,
+  design: Layers,
+  capstone: GraduationCap,
+};
 
 const ACCENT_STYLES = {
   sky: {
@@ -52,6 +64,7 @@ const ACCENT_STYLES = {
 
 function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
   const accent = ACCENT_STYLES[sys.accent] || ACCENT_STYLES.sky;
+  const CategoryIcon = SYSTEM_ICONS[sys.icon] || Layers;
 
   return (
     <TiltCard
@@ -70,24 +83,31 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 font-mono text-[11px] font-bold ${accent.badge}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${accent.badge}`}
               >
-                {isCoreLayout ? (
-                  <Sparkles className="h-3 w-3" />
-                ) : (
-                  <Layers className="h-3 w-3" />
-                )}
-                {sys.code}
+                <CategoryIcon className="h-3.5 w-3.5 shrink-0 opacity-90" />
+                <span>{sys.code}</span>
               </span>
-              <span className="font-mono text-xs text-slate-400">{sys.period}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium tabular-nums text-slate-300">
+                {sys.statusTone === 'live' && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.8)]" />
+                )}
+                {sys.statusTone === 'active' && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_6px_rgba(56,189,248,0.8)]" />
+                )}
+                {sys.statusTone === 'date' && (
+                  <Calendar className="h-3 w-3 text-slate-400" />
+                )}
+                <span>{sys.period}</span>
+              </span>
             </div>
 
-            <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            <h3 className="mt-3 font-display text-xl font-bold leading-snug tracking-[-0.01em] text-white sm:text-2xl">
               {sys.title}
             </h3>
-            <p className="mt-1 text-xs font-semibold text-sky-300/95 sm:text-sm">
+            <p className="mt-1.5 text-[13px] font-semibold text-sky-300/95 sm:text-sm">
               {sys.role} <span className="text-slate-500">·</span>{' '}
-              <span className="font-normal text-slate-400">{sys.organization}</span>
+              <span className="font-normal text-slate-300/80">{sys.organization}</span>
             </p>
           </div>
 
@@ -97,7 +117,7 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
                 href={sys.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-sky-200 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-400/20 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-400/10 px-3.5 py-1.5 font-mono text-xs font-medium text-sky-200 transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-400/20 hover:text-white"
               >
                 <span>{sys.urlLabel}</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -116,11 +136,11 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
 
         {/* Scope & Problem Statement */}
         <div className="mt-5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-          <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300/95">
+          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300/95">
             <AlertCircle className="h-3.5 w-3.5" />
             {meta.problemLabel}
           </p>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-200/95">{sys.problem}</p>
+          <p className="mt-2 text-[14.5px] leading-[1.7] text-slate-200/95">{sys.problem}</p>
         </div>
 
         {/* 4-Stage Visual Architecture Pipeline (Equal on all 3 Core Commerce Systems) */}
@@ -128,21 +148,21 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
           <div
             className={`mt-5 rounded-2xl border bg-gradient-to-br p-4 sm:p-5 ${accent.pipelineBorder}`}
           >
-            <p className={`flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest ${accent.stageLabel}`}>
+            <p className={`flex items-center gap-2 text-xs font-semibold uppercase tracking-wider ${accent.stageLabel}`}>
               <Cpu className="h-3.5 w-3.5" />
               {meta.pipelineLabel}
             </p>
             <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {sys.pipeline.map((node, nodeIdx) => (
                 <div key={node.step} className="relative flex items-center gap-2">
-                  <div className="flex-1 rounded-xl border border-white/10 bg-[#050A18]/90 p-3 transition hover:border-sky-400/50">
-                    <span className={`font-mono text-[10px] font-bold ${accent.stageLabel}`}>
-                      STAGE {node.step}
+                  <div className="flex-1 rounded-xl border border-white/10 bg-[#050A18]/90 p-3.5 transition hover:border-sky-400/50">
+                    <span className={`font-mono text-[11px] font-semibold tracking-wider ${accent.stageLabel}`}>
+                      STEP {node.step}
                     </span>
-                    <p className="mt-0.5 font-display text-xs font-bold text-white">
+                    <p className="mt-1 font-display text-[13px] font-semibold leading-snug text-white">
                       {node.title}
                     </p>
-                    <p className="mt-1 font-mono text-[10px] leading-snug text-slate-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-300/85">
                       {node.detail}
                     </p>
                   </div>
@@ -162,13 +182,13 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
           } ${isHidden ? 'hidden print:grid' : 'grid'}`}
         >
           <div className={isCoreLayout ? 'lg:col-span-7' : ''}>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-sky-400">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
               {meta.architectureLabel}
             </p>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-200/95">
+            <ul className="mt-3 space-y-2.5 text-[14.5px] leading-[1.7] text-slate-200/95">
               {sys.architecture.map((point, i) => (
                 <li key={i} className="flex items-start gap-2.5">
-                  <span className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`} />
+                  <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`} />
                   <span>{point}</span>
                 </li>
               ))}
@@ -180,13 +200,13 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
               isCoreLayout ? 'lg:col-span-5' : ''
             }`}
           >
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-emerald-300">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
               {meta.impactLabel}
             </p>
-            <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-100">
+            <ul className="mt-3 space-y-2.5 text-[14.5px] leading-[1.7] text-slate-100">
               {sys.outcomes.map((out, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
                   <span>{out}</span>
                 </li>
               ))}
@@ -196,11 +216,11 @@ function SystemCard({ sys, meta, isCoreLayout, isHidden, onToggle }) {
       </div>
 
       {/* Tech Stack */}
-      <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/[0.08] pt-4">
+      <div className="mt-6 flex flex-wrap gap-2 border-t border-white/[0.08] pt-4">
         {sys.stack.map((tech) => (
           <span
             key={tech}
-            className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-white"
+            className="rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:-translate-y-0.5 hover:border-sky-400/50 hover:text-white"
           >
             {tech}
           </span>
@@ -235,13 +255,13 @@ export default function ProjectsSection({ systems, meta }) {
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-400">
                 {meta.eyebrow}
               </p>
-              <h2 className="mt-2 bg-gradient-to-r from-white via-sky-100 to-violet-200 bg-clip-text font-display text-2xl font-extrabold tracking-tight text-transparent sm:text-4xl">
+              <h2 className="mt-2 bg-gradient-to-r from-white via-sky-100 to-violet-200 bg-clip-text font-display text-2xl font-bold leading-tight tracking-[-0.015em] text-transparent sm:text-4xl">
                 {meta.title}
               </h2>
-              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-400">
+              <p className="mt-3 max-w-2xl text-[15px] leading-[1.7] text-slate-300/85">
                 {meta.subtitle}
               </p>
             </div>
@@ -280,7 +300,7 @@ export default function ProjectsSection({ systems, meta }) {
             <Reveal>
               <div className="mb-4 flex items-center gap-3">
                 <span className="h-px flex-1 bg-gradient-to-r from-sky-400/50 to-transparent" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">
                   {meta.coreSuiteBadge}
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-l from-violet-400/50 to-transparent" />
@@ -309,7 +329,7 @@ export default function ProjectsSection({ systems, meta }) {
             <Reveal>
               <div className="mb-4 flex items-center gap-3">
                 <span className="h-px flex-1 bg-gradient-to-r from-indigo-400/40 to-transparent" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-300">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-300">
                   {meta.additionalBadge}
                 </span>
                 <span className="h-px flex-1 bg-gradient-to-l from-emerald-400/40 to-transparent" />

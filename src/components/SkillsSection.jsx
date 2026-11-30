@@ -26,13 +26,13 @@ export default function SkillsSection({ groups, meta }) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sky-400">
             {meta.eyebrow}
           </p>
-          <h2 className="mt-2 bg-gradient-to-r from-white via-sky-100 to-violet-200 bg-clip-text font-display text-2xl font-extrabold tracking-tight text-transparent sm:text-4xl">
+          <h2 className="mt-2 bg-gradient-to-r from-white via-sky-100 to-violet-200 bg-clip-text font-display text-2xl font-bold leading-tight tracking-[-0.015em] text-transparent sm:text-4xl">
             {meta.title}
           </h2>
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-400">
+          <p className="mt-3 max-w-2xl text-[15px] leading-[1.7] text-slate-300/85">
             {meta.subtitle}
           </p>
         </Reveal>
@@ -51,14 +51,14 @@ export default function SkillsSection({ groups, meta }) {
                       <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-500/20 to-violet-500/20 text-sky-300 ring-1 ring-sky-400/25">
                         <Icon className="h-4 w-4" />
                       </span>
-                      <h3 className="font-display text-sm font-bold text-white sm:text-base">
+                      <h3 className="font-display text-[15px] font-semibold text-white sm:text-base">
                         {group.title}
                       </h3>
                     </div>
                   </div>
 
                   {group.focus && (
-                    <span className="mt-3 inline-block rounded-md bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-300">
+                    <span className="mt-3 inline-block rounded-md bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-violet-300">
                       {group.focus}
                     </span>
                   )}
@@ -67,7 +67,7 @@ export default function SkillsSection({ groups, meta }) {
                     {group.items.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-white/10 bg-[#060C1D]/90 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-white hover:shadow-[0_0_14px_rgba(56,189,248,0.22)]"
+                        className="rounded-lg border border-white/10 bg-[#060C1D]/90 px-2.5 py-1.5 text-[13px] font-medium text-slate-200 transition duration-200 hover:-translate-y-0.5 hover:scale-[1.03] hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-white hover:shadow-[0_0_14px_rgba(56,189,248,0.22)]"
                       >
                         {skill}
                       </span>
